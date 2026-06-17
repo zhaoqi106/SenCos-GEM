@@ -1,0 +1,934 @@
+WARNING: OMP_NUM_THREADS set to 175, not 1. The computation speed will not be optimized if you use data parallel. It will fail if this PaddlePaddle binary is compiled with OpenBlas since OpenBlas does not support multi-threads.
+PLEASE USE OMP_NUM_THREADS WISELY.
+[INFO] 2026-04-25 11:16:58,727 [mp_reader.py:   24]:	ujson not install, fail back to use json instead
+Read preprocessing data...
+load_npz:   0%|          | 0/44 [00:00<?, ?file/s]load_npz:   2%|▏         | 1/44 [00:00<00:24,  1.78file/s]load_npz:   5%|▍         | 2/44 [00:01<00:24,  1.69file/s]load_npz:   7%|▋         | 3/44 [00:01<00:23,  1.75file/s]load_npz:   9%|▉         | 4/44 [00:02<00:23,  1.72file/s]load_npz:  11%|█▏        | 5/44 [00:02<00:22,  1.71file/s]load_npz:  14%|█▎        | 6/44 [00:03<00:21,  1.75file/s]load_npz:  16%|█▌        | 7/44 [00:04<00:20,  1.77file/s]load_npz:  18%|█▊        | 8/44 [00:04<00:20,  1.76file/s]load_npz:  20%|██        | 9/44 [00:05<00:19,  1.79file/s]load_npz:  23%|██▎       | 10/44 [00:05<00:19,  1.77file/s]load_npz:  25%|██▌       | 11/44 [00:06<00:18,  1.74file/s]load_npz:  27%|██▋       | 12/44 [00:06<00:18,  1.75file/s]load_npz:  30%|██▉       | 13/44 [00:07<00:17,  1.77file/s]load_npz:  32%|███▏      | 14/44 [00:07<00:17,  1.75file/s]load_npz:  34%|███▍      | 15/44 [00:08<00:16,  1.77file/s]load_npz:  36%|███▋      | 16/44 [00:09<00:15,  1.79file/s]load_npz:  39%|███▊      | 17/44 [00:09<00:15,  1.77file/s]load_npz:  41%|████      | 18/44 [00:10<00:14,  1.77file/s]load_npz:  43%|████▎     | 19/44 [00:10<00:14,  1.74file/s]load_npz:  45%|████▌     | 20/44 [00:11<00:13,  1.77file/s]load_npz:  48%|████▊     | 21/44 [00:11<00:13,  1.75file/s]load_npz:  50%|█████     | 22/44 [00:12<00:12,  1.78file/s]load_npz:  52%|█████▏    | 23/44 [00:13<00:11,  1.76file/s]load_npz:  55%|█████▍    | 24/44 [00:13<00:11,  1.74file/s]load_npz:  57%|█████▋    | 25/44 [00:14<00:10,  1.75file/s]load_npz:  59%|█████▉    | 26/44 [00:14<00:10,  1.75file/s]load_npz:  61%|██████▏   | 27/44 [00:15<00:09,  1.77file/s]load_npz:  64%|██████▎   | 28/44 [00:15<00:09,  1.75file/s]load_npz:  66%|██████▌   | 29/44 [00:16<00:08,  1.76file/s]load_npz:  68%|██████▊   | 30/44 [00:17<00:08,  1.74file/s]load_npz:  70%|███████   | 31/44 [00:17<00:07,  1.72file/s]load_npz:  73%|███████▎  | 32/44 [00:18<00:06,  1.77file/s]load_npz:  75%|███████▌  | 33/44 [00:18<00:06,  1.74file/s]load_npz:  77%|███████▋  | 34/44 [00:19<00:05,  1.74file/s]load_npz:  80%|███████▉  | 35/44 [00:20<00:05,  1.71file/s]load_npz:  82%|████████▏ | 36/44 [00:20<00:04,  1.70file/s]load_npz:  84%|████████▍ | 37/44 [00:21<00:04,  1.70file/s]load_npz:  86%|████████▋ | 38/44 [00:21<00:03,  1.74file/s]load_npz:  89%|████████▊ | 39/44 [00:22<00:02,  1.72file/s]load_npz:  91%|█████████ | 40/44 [00:22<00:02,  1.72file/s]load_npz:  93%|█████████▎| 41/44 [00:23<00:01,  1.72file/s]load_npz:  95%|█████████▌| 42/44 [00:24<00:01,  1.76file/s]load_npz:  98%|█████████▊| 43/44 [00:24<00:00,  1.74file/s]load_npz: 100%|██████████| 44/44 [00:25<00:00,  1.85file/s]load_npz: 100%|██████████| 44/44 [00:25<00:00,  1.75file/s]
+model_config:
+{'layer_num': 3, 'hidden_size': 256, 'dropout_rate': 0.5, 'act': 'leaky_relu', 'task_type': 'class', 'num_tasks': 128, 'head_dropout_rate': 0.2, 'se_reduction': 4}
+[GeoGNNModel] embed_dim:128
+[GeoGNNModel] dropout_rate:0.5
+[GeoGNNModel] layer_num:8
+[GeoGNNModel] readout:mean
+[GeoGNNModel] use_edge_film:False
+[GeoGNNModel] edge_film_dropout:0.0
+[GeoGNNModel] use_layer_se:True
+[GeoGNNModel] se_reduction:4
+[GeoGNNModel] atom_names:['atomic_num', 'formal_charge', 'degree', 'chiral_tag', 'total_numHs', 'is_aromatic', 'hybridization']
+[GeoGNNModel] bond_names:['bond_dir', 'bond_type', 'is_in_ring']
+[GeoGNNModel] bond_float_names:['bond_length']
+[GeoGNNModel] bond_angle_float_names:['bond_angle']
+Total param num: 244
+Encoder param num: 228
+Head param num: 16
+Load state_dict from /root/autodl-tmp/百度GEM/work/pretrain_models/zinc20m/epoch51.pth (strict=False)
+Missing keys: ['atom_bond_block_list.0.se.fc.0.weight', 'atom_bond_block_list.0.se.fc.0.bias', 'atom_bond_block_list.0.se.fc.2.weight', 'atom_bond_block_list.0.se.fc.2.bias', 'atom_bond_block_list.1.se.fc.0.weight', 'atom_bond_block_list.1.se.fc.0.bias', 'atom_bond_block_list.1.se.fc.2.weight', 'atom_bond_block_list.1.se.fc.2.bias', 'atom_bond_block_list.2.se.fc.0.weight', 'atom_bond_block_list.2.se.fc.0.bias', 'atom_bond_block_list.2.se.fc.2.weight', 'atom_bond_block_list.2.se.fc.2.bias', 'atom_bond_block_list.3.se.fc.0.weight', 'atom_bond_block_list.3.se.fc.0.bias', 'atom_bond_block_list.3.se.fc.2.weight', 'atom_bond_block_list.3.se.fc.2.bias', 'atom_bond_block_list.4.se.fc.0.weight', 'atom_bond_block_list.4.se.fc.0.bias', 'atom_bond_block_list.4.se.fc.2.weight', 'atom_bond_block_list.4.se.fc.2.bias', 'atom_bond_block_list.5.se.fc.0.weight', 'atom_bond_block_list.5.se.fc.0.bias', 'atom_bond_block_list.5.se.fc.2.weight', 'atom_bond_block_list.5.se.fc.2.bias', 'atom_bond_block_list.6.se.fc.0.weight', 'atom_bond_block_list.6.se.fc.0.bias', 'atom_bond_block_list.6.se.fc.2.weight', 'atom_bond_block_list.6.se.fc.2.bias', 'atom_bond_block_list.7.se.fc.0.weight', 'atom_bond_block_list.7.se.fc.0.bias', 'atom_bond_block_list.7.se.fc.2.weight', 'atom_bond_block_list.7.se.fc.2.bias', 'bond_angle_block_list.0.se.fc.0.weight', 'bond_angle_block_list.0.se.fc.0.bias', 'bond_angle_block_list.0.se.fc.2.weight', 'bond_angle_block_list.0.se.fc.2.bias', 'bond_angle_block_list.1.se.fc.0.weight', 'bond_angle_block_list.1.se.fc.0.bias', 'bond_angle_block_list.1.se.fc.2.weight', 'bond_angle_block_list.1.se.fc.2.bias', 'bond_angle_block_list.2.se.fc.0.weight', 'bond_angle_block_list.2.se.fc.0.bias', 'bond_angle_block_list.2.se.fc.2.weight', 'bond_angle_block_list.2.se.fc.2.bias', 'bond_angle_block_list.3.se.fc.0.weight', 'bond_angle_block_list.3.se.fc.0.bias', 'bond_angle_block_list.3.se.fc.2.weight', 'bond_angle_block_list.3.se.fc.2.bias', 'bond_angle_block_list.4.se.fc.0.weight', 'bond_angle_block_list.4.se.fc.0.bias', 'bond_angle_block_list.4.se.fc.2.weight', 'bond_angle_block_list.4.se.fc.2.bias', 'bond_angle_block_list.5.se.fc.0.weight', 'bond_angle_block_list.5.se.fc.0.bias', 'bond_angle_block_list.5.se.fc.2.weight', 'bond_angle_block_list.5.se.fc.2.bias', 'bond_angle_block_list.6.se.fc.0.weight', 'bond_angle_block_list.6.se.fc.0.bias', 'bond_angle_block_list.6.se.fc.2.weight', 'bond_angle_block_list.6.se.fc.2.bias', 'bond_angle_block_list.7.se.fc.0.weight', 'bond_angle_block_list.7.se.fc.0.bias', 'bond_angle_block_list.7.se.fc.2.weight', 'bond_angle_block_list.7.se.fc.2.bias']
+Unexpected keys: []
+/root/autodl-tmp/百度GEM/pahelix/utils/splitters.py:72: RuntimeWarning: Skipped 2 molecules with invalid SMILES during scaffold split. Example SMILES: ['CC(=O)O[AlH3]OC(C)=O', 'CCCCO[AlH3](OCCCC)OCCCC']
+  warnings.warn(
+Train/Valid/Test num: 350341/43793/43793
+Train pos/neg ratio 0.008027335331862385/0.5976954640264771
+Valid pos/neg ratio 0.009983758819902724/0.6104164763775033
+Test pos/neg ratio 0.010114701550476104/0.592270382823739
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:0 time:318.2s
+epoch:0 train/loss:0.061687263131838796
+epoch:0 val/auc:0.7697338231664458
+epoch:0 test/auc:0.7678816749732535
+epoch:0 test/auc_by_eval:0.7678816749732535
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:1 time:349.1s
+epoch:1 train/loss:0.04768062056156627
+epoch:1 val/auc:0.8004280843453879
+epoch:1 test/auc:0.7957124279985968
+epoch:1 test/auc_by_eval:0.7957124279985968
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:2 time:284.4s
+epoch:2 train/loss:0.04612934380246882
+epoch:2 val/auc:0.809251369584034
+epoch:2 test/auc:0.8061544126563827
+epoch:2 test/auc_by_eval:0.8061544126563827
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:3 time:257.6s
+epoch:3 train/loss:0.04504959485684222
+epoch:3 val/auc:0.818030014318281
+epoch:3 test/auc:0.816274636224143
+epoch:3 test/auc_by_eval:0.816274636224143
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:4 time:302.7s
+epoch:4 train/loss:0.04433229792187786
+epoch:4 val/auc:0.82603041951037
+epoch:4 test/auc:0.8234409158623734
+epoch:4 test/auc_by_eval:0.8234409158623734
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:5 time:294.9s
+epoch:5 train/loss:0.043736368592022457
+epoch:5 val/auc:0.8335039798360583
+epoch:5 test/auc:0.8305816662140986
+epoch:5 test/auc_by_eval:0.8305816662140986
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:6 time:288.0s
+epoch:6 train/loss:0.04318218342742028
+epoch:6 val/auc:0.8370511716616494
+epoch:6 test/auc:0.8336883180335918
+epoch:6 test/auc_by_eval:0.8336883180335918
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:7 time:290.4s
+epoch:7 train/loss:0.04271131370499817
+epoch:7 val/auc:0.838850784536529
+epoch:7 test/auc:0.8362578755412862
+epoch:7 test/auc_by_eval:0.8362578755412862
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:8 time:287.5s
+epoch:8 train/loss:0.04232131110297309
+epoch:8 val/auc:0.8441763288558307
+epoch:8 test/auc:0.8391147879776444
+epoch:8 test/auc_by_eval:0.8391147879776444
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:9 time:291.6s
+epoch:9 train/loss:0.04207779789528652
+epoch:9 val/auc:0.845678085579948
+epoch:9 test/auc:0.8416022057792565
+epoch:9 test/auc_by_eval:0.8416022057792565
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:10 time:283.0s
+epoch:10 train/loss:0.04164611526400025
+epoch:10 val/auc:0.8487116881128877
+epoch:10 test/auc:0.8435542873281282
+epoch:10 test/auc_by_eval:0.8435542873281282
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:11 time:301.8s
+epoch:11 train/loss:0.041313801592553566
+epoch:11 val/auc:0.8502098681138147
+epoch:11 test/auc:0.8458334238957971
+epoch:11 test/auc_by_eval:0.8458334238957971
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:12 time:292.3s
+epoch:12 train/loss:0.04105639875980846
+epoch:12 val/auc:0.8507200569044704
+epoch:12 test/auc:0.8457483091014749
+epoch:12 test/auc_by_eval:0.8457483091014749
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:13 time:294.9s
+epoch:13 train/loss:0.04080849363092791
+epoch:13 val/auc:0.852420141105338
+epoch:13 test/auc:0.848963786179498
+epoch:13 test/auc_by_eval:0.848963786179498
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:14 time:284.5s
+epoch:14 train/loss:0.04057213298061438
+epoch:14 val/auc:0.8557236847779859
+epoch:14 test/auc:0.8506373168408572
+epoch:14 test/auc_by_eval:0.8506373168408572
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:15 time:293.0s
+epoch:15 train/loss:0.04038219005740874
+epoch:15 val/auc:0.8557404584816732
+epoch:15 test/auc:0.8495271544545944
+epoch:15 test/auc_by_eval:0.8495271544545944
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:16 time:286.2s
+epoch:16 train/loss:0.04016277246307908
+epoch:16 val/auc:0.8557299223791975
+epoch:16 test/auc:0.8513277753601246
+epoch:16 test/auc_by_eval:0.8495271544545944
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:17 time:283.6s
+epoch:17 train/loss:0.039964820906432746
+epoch:17 val/auc:0.8576613005687964
+epoch:17 test/auc:0.8530613593608218
+epoch:17 test/auc_by_eval:0.8530613593608218
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:18 time:284.5s
+epoch:18 train/loss:0.039780103672317595
+epoch:18 val/auc:0.8573180820676726
+epoch:18 test/auc:0.8537196627876423
+epoch:18 test/auc_by_eval:0.8530613593608218
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:19 time:287.3s
+epoch:19 train/loss:0.03962264144629763
+epoch:19 val/auc:0.8566463571867391
+epoch:19 test/auc:0.8535467824732931
+epoch:19 test/auc_by_eval:0.8530613593608218
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:20 time:282.3s
+epoch:20 train/loss:0.03943012192932486
+epoch:20 val/auc:0.8582278326096108
+epoch:20 test/auc:0.8539591098595619
+epoch:20 test/auc_by_eval:0.8539591098595619
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:21 time:287.6s
+epoch:21 train/loss:0.03930456317656222
+epoch:21 val/auc:0.8584966035693946
+epoch:21 test/auc:0.8544223276792594
+epoch:21 test/auc_by_eval:0.8544223276792594
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:22 time:287.9s
+epoch:22 train/loss:0.039102880578292046
+epoch:22 val/auc:0.8594572685575275
+epoch:22 test/auc:0.8549935128085304
+epoch:22 test/auc_by_eval:0.8549935128085304
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:23 time:294.1s
+epoch:23 train/loss:0.0389823411640368
+epoch:23 val/auc:0.8601215049765724
+epoch:23 test/auc:0.8553533050270211
+epoch:23 test/auc_by_eval:0.8553533050270211
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:24 time:290.4s
+epoch:24 train/loss:0.03890371322631836
+epoch:24 val/auc:0.8606340651354372
+epoch:24 test/auc:0.854843274809548
+epoch:24 test/auc_by_eval:0.854843274809548
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:25 time:289.4s
+epoch:25 train/loss:0.038710482636390375
+epoch:25 val/auc:0.8609445853412518
+epoch:25 test/auc:0.8567083284585927
+epoch:25 test/auc_by_eval:0.8567083284585927
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:26 time:276.1s
+epoch:26 train/loss:0.038606894643683186
+epoch:26 val/auc:0.863117513337493
+epoch:26 test/auc:0.8568850008823908
+epoch:26 test/auc_by_eval:0.8568850008823908
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:27 time:275.8s
+epoch:27 train/loss:0.03850116506654617
+epoch:27 val/auc:0.8624189810785945
+epoch:27 test/auc:0.8576773242223928
+epoch:27 test/auc_by_eval:0.8568850008823908
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:28 time:277.3s
+epoch:28 train/loss:0.03838563941375554
+epoch:28 val/auc:0.8629100278778595
+epoch:28 test/auc:0.8573375416128731
+epoch:28 test/auc_by_eval:0.8568850008823908
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:29 time:278.5s
+epoch:29 train/loss:0.038262885913514254
+epoch:29 val/auc:0.8626209825322806
+epoch:29 test/auc:0.8582357331364451
+epoch:29 test/auc_by_eval:0.8568850008823908
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:30 time:280.0s
+epoch:30 train/loss:0.03817318475734421
+epoch:30 val/auc:0.8634259906362484
+epoch:30 test/auc:0.8595874808877114
+epoch:30 test/auc_by_eval:0.8595874808877114
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:31 time:292.5s
+epoch:31 train/loss:0.03801881500154908
+epoch:31 val/auc:0.8636195889379161
+epoch:31 test/auc:0.8588726118963187
+epoch:31 test/auc_by_eval:0.8588726118963187
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:32 time:286.8s
+epoch:32 train/loss:0.037991869519328515
+epoch:32 val/auc:0.8633566929232922
+epoch:32 test/auc:0.8582087299327174
+epoch:32 test/auc_by_eval:0.8588726118963187
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:33 time:279.9s
+epoch:33 train/loss:0.03788219139589901
+epoch:33 val/auc:0.864342036104388
+epoch:33 test/auc:0.8588772934769977
+epoch:33 test/auc_by_eval:0.8588772934769977
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:34 time:308.2s
+epoch:34 train/loss:0.03777961842497887
+epoch:34 val/auc:0.8654992645284832
+epoch:34 test/auc:0.8592294751752586
+epoch:34 test/auc_by_eval:0.8592294751752586
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:35 time:284.8s
+epoch:35 train/loss:0.0376787297209801
+epoch:35 val/auc:0.864282932726571
+epoch:35 test/auc:0.8587590821089709
+epoch:35 test/auc_by_eval:0.8592294751752586
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:36 time:273.5s
+epoch:36 train/loss:0.03761332495170727
+epoch:36 val/auc:0.8664648595797741
+epoch:36 test/auc:0.8601486751747189
+epoch:36 test/auc_by_eval:0.8601486751747189
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:37 time:270.0s
+epoch:37 train/loss:0.03751028072067172
+epoch:37 val/auc:0.8663310601429326
+epoch:37 test/auc:0.8609640995701642
+epoch:37 test/auc_by_eval:0.8601486751747189
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:38 time:281.9s
+epoch:38 train/loss:0.037473963018049276
+epoch:38 val/auc:0.8644294822266003
+epoch:38 test/auc:0.8588918561312678
+epoch:38 test/auc_by_eval:0.8601486751747189
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:39 time:272.5s
+epoch:39 train/loss:0.037347938582213996
+epoch:39 val/auc:0.8643387242880977
+epoch:39 test/auc:0.8590437921442384
+epoch:39 test/auc_by_eval:0.8601486751747189
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:40 time:276.4s
+epoch:40 train/loss:0.03735619818258007
+epoch:40 val/auc:0.8639273168076617
+epoch:40 test/auc:0.8585092506619921
+epoch:40 test/auc_by_eval:0.8601486751747189
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:41 time:286.5s
+epoch:41 train/loss:0.03719836229469344
+epoch:41 val/auc:0.8668906984972602
+epoch:41 test/auc:0.8608441271337383
+epoch:41 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:42 time:270.0s
+epoch:42 train/loss:0.03718697955036721
+epoch:42 val/auc:0.8662949799526027
+epoch:42 test/auc:0.8590807929895095
+epoch:42 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:43 time:273.6s
+epoch:43 train/loss:0.037085828725357504
+epoch:43 val/auc:0.8649259037268149
+epoch:43 test/auc:0.8592069827526208
+epoch:43 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:44 time:269.6s
+epoch:44 train/loss:0.03701814573410659
+epoch:44 val/auc:0.8655671211627571
+epoch:44 test/auc:0.8584655076408857
+epoch:44 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:45 time:276.1s
+epoch:45 train/loss:0.03700689405028583
+epoch:45 val/auc:0.8649688619990934
+epoch:45 test/auc:0.8604451400322842
+epoch:45 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:46 time:262.6s
+epoch:46 train/loss:0.03689956386186923
+epoch:46 val/auc:0.8650859585878895
+epoch:46 test/auc:0.8587921429602259
+epoch:46 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:47 time:272.1s
+epoch:47 train/loss:0.03686464878550747
+epoch:47 val/auc:0.865069198192892
+epoch:47 test/auc:0.8600496702381811
+epoch:47 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:48 time:282.9s
+epoch:48 train/loss:0.03675389708134166
+epoch:48 val/auc:0.8650213622731854
+epoch:48 test/auc:0.8593684351876865
+epoch:48 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:49 time:264.7s
+epoch:49 train/loss:0.036694746965553325
+epoch:49 val/auc:0.864541233534551
+epoch:49 test/auc:0.859789885070443
+epoch:49 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:50 time:275.1s
+epoch:50 train/loss:0.03665146353649117
+epoch:50 val/auc:0.8654253424938539
+epoch:50 test/auc:0.8596165532936625
+epoch:50 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:51 time:268.3s
+epoch:51 train/loss:0.036631740324678475
+epoch:51 val/auc:0.8650088814330653
+epoch:51 test/auc:0.860177400330662
+epoch:51 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:52 time:285.0s
+epoch:52 train/loss:0.036498404385750756
+epoch:52 val/auc:0.8634510650238139
+epoch:52 test/auc:0.8584555583175617
+epoch:52 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:53 time:289.8s
+epoch:53 train/loss:0.03650273774799548
+epoch:53 val/auc:0.8662169556570695
+epoch:53 test/auc:0.8598806628485713
+epoch:53 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:54 time:279.7s
+epoch:54 train/loss:0.03642467030307703
+epoch:54 val/auc:0.8651504867307936
+epoch:54 test/auc:0.8585574646555627
+epoch:54 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:55 time:268.3s
+epoch:55 train/loss:0.03634669487936455
+epoch:55 val/auc:0.8633770014316202
+epoch:55 test/auc:0.8593953487291779
+epoch:55 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:56 time:272.2s
+epoch:56 train/loss:0.03636457487853647
+epoch:56 val/auc:0.8639429547744393
+epoch:56 test/auc:0.85859460781886
+epoch:56 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:57 time:283.7s
+epoch:57 train/loss:0.0362887856555961
+epoch:57 val/auc:0.8651996819147378
+epoch:57 test/auc:0.8592226949369512
+epoch:57 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:58 time:294.2s
+epoch:58 train/loss:0.03620942991379409
+epoch:58 val/auc:0.8665302726121008
+epoch:58 test/auc:0.8592532414667917
+epoch:58 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:59 time:286.4s
+epoch:59 train/loss:0.03617493032711988
+epoch:59 val/auc:0.8647138120657154
+epoch:59 test/auc:0.8588211369749976
+epoch:59 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:60 time:282.2s
+epoch:60 train/loss:0.03616190514369318
+epoch:60 val/auc:0.8647917962376289
+epoch:60 test/auc:0.8578430073696838
+epoch:60 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:61 time:307.7s
+epoch:61 train/loss:0.036102623967399376
+epoch:61 val/auc:0.8665424176478516
+epoch:61 test/auc:0.8590803924174504
+epoch:61 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:62 time:291.6s
+epoch:62 train/loss:0.03607721496046635
+epoch:62 val/auc:0.8660309487906003
+epoch:62 test/auc:0.8606908781072483
+epoch:62 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:63 time:282.0s
+epoch:63 train/loss:0.03607184147974204
+epoch:63 val/auc:0.8637684552869211
+epoch:63 test/auc:0.8590118979359487
+epoch:63 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:64 time:293.0s
+epoch:64 train/loss:0.03600306817662646
+epoch:64 val/auc:0.8653478401824644
+epoch:64 test/auc:0.8603212761852346
+epoch:64 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:65 time:291.1s
+epoch:65 train/loss:0.03594575290791473
+epoch:65 val/auc:0.8656713143933296
+epoch:65 test/auc:0.860137597799403
+epoch:65 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:66 time:289.7s
+epoch:66 train/loss:0.03592260818035282
+epoch:66 val/auc:0.8652521330455784
+epoch:66 test/auc:0.8613663702608862
+epoch:66 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:67 time:292.3s
+epoch:67 train/loss:0.035885331226371185
+epoch:67 val/auc:0.865999003983651
+epoch:67 test/auc:0.8594809703563734
+epoch:67 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:68 time:294.4s
+epoch:68 train/loss:0.035824212414479396
+epoch:68 val/auc:0.8637856227451236
+epoch:68 test/auc:0.8598374613062455
+epoch:68 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:69 time:292.0s
+epoch:69 train/loss:0.03578177669592071
+epoch:69 val/auc:0.8638504608935416
+epoch:69 test/auc:0.8604587836440858
+epoch:69 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:70 time:294.6s
+epoch:70 train/loss:0.03576071778236077
+epoch:70 val/auc:0.8632763968636774
+epoch:70 test/auc:0.8600449245995706
+epoch:70 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:71 time:285.4s
+epoch:71 train/loss:0.03573503550033123
+epoch:71 val/auc:0.8639964431043182
+epoch:71 test/auc:0.8595060443615561
+epoch:71 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:72 time:286.2s
+epoch:72 train/loss:0.03567756965146427
+epoch:72 val/auc:0.8645747464530524
+epoch:72 test/auc:0.858501719558516
+epoch:72 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:73 time:281.0s
+epoch:73 train/loss:0.03562378465083607
+epoch:73 val/auc:0.8644619920078995
+epoch:73 test/auc:0.8596967880108681
+epoch:73 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:74 time:298.3s
+epoch:74 train/loss:0.035656245828372
+epoch:74 val/auc:0.8665406274086019
+epoch:74 test/auc:0.8597692173258439
+epoch:74 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:75 time:294.3s
+epoch:75 train/loss:0.03552711219118353
+epoch:75 val/auc:0.8649177317221695
+epoch:75 test/auc:0.8600837098881953
+epoch:75 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:76 time:294.6s
+epoch:76 train/loss:0.03551824469315378
+epoch:76 val/auc:0.8651487501251209
+epoch:76 test/auc:0.8595716818774635
+epoch:76 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:77 time:282.7s
+epoch:77 train/loss:0.03551878566630402
+epoch:77 val/auc:0.8652357636131465
+epoch:77 test/auc:0.8588616380210274
+epoch:77 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:78 time:284.3s
+epoch:78 train/loss:0.03546282561898929
+epoch:78 val/auc:0.8666027216214779
+epoch:78 test/auc:0.8596442157836661
+epoch:78 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:79 time:290.0s
+epoch:79 train/loss:0.03540609872829147
+epoch:79 val/auc:0.8662993630859134
+epoch:79 test/auc:0.8592978989631794
+epoch:79 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:80 time:300.9s
+epoch:80 train/loss:0.03540746789229544
+epoch:80 val/auc:0.8653230197756107
+epoch:80 test/auc:0.8592915604151358
+epoch:80 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:81 time:291.1s
+epoch:81 train/loss:0.03536723510563722
+epoch:81 val/auc:0.8652854041152847
+epoch:81 test/auc:0.8602224938936022
+epoch:81 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:82 time:323.4s
+epoch:82 train/loss:0.035295157404670936
+epoch:82 val/auc:0.8658913969118318
+epoch:82 test/auc:0.8588291567539638
+epoch:82 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:83 time:308.3s
+epoch:83 train/loss:0.035307117372925516
+epoch:83 val/auc:0.8652590191273212
+epoch:83 test/auc:0.8604535068891253
+epoch:83 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:84 time:292.5s
+epoch:84 train/loss:0.03534442500064248
+epoch:84 val/auc:0.8660414861903448
+epoch:84 test/auc:0.8600828826438476
+epoch:84 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:85 time:281.1s
+epoch:85 train/loss:0.035295687223735606
+epoch:85 val/auc:0.8650211772696815
+epoch:85 test/auc:0.8597742915143317
+epoch:85 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:86 time:309.1s
+epoch:86 train/loss:0.03518946128979064
+epoch:86 val/auc:0.8658908666794878
+epoch:86 test/auc:0.859965192359474
+epoch:86 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:87 time:300.8s
+epoch:87 train/loss:0.03520444959227802
+epoch:87 val/auc:0.8632075437494227
+epoch:87 test/auc:0.8578954911136715
+epoch:87 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:88 time:305.7s
+epoch:88 train/loss:0.03510914629662943
+epoch:88 val/auc:0.8663951600413893
+epoch:88 test/auc:0.8588911071032953
+epoch:88 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:89 time:290.4s
+epoch:89 train/loss:0.03520148539403726
+epoch:89 val/auc:0.8631331649023436
+epoch:89 test/auc:0.8591833253504217
+epoch:89 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:90 time:323.8s
+epoch:90 train/loss:0.03509715844316092
+epoch:90 val/auc:0.8636098966703644
+epoch:90 test/auc:0.8595653184191054
+epoch:90 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:91 time:335.3s
+epoch:91 train/loss:0.03506727107087074
+epoch:91 val/auc:0.8639135751167771
+epoch:91 test/auc:0.8599541237630591
+epoch:91 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:92 time:297.6s
+epoch:92 train/loss:0.03503944999293277
+epoch:92 val/auc:0.8657801505950645
+epoch:92 test/auc:0.8605525559233212
+epoch:92 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:93 time:292.8s
+epoch:93 train/loss:0.035072443778054754
+epoch:93 val/auc:0.8638758645858035
+epoch:93 test/auc:0.8576093260167977
+epoch:93 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:94 time:288.0s
+epoch:94 train/loss:0.03502791666845132
+epoch:94 val/auc:0.8648023787143416
+epoch:94 test/auc:0.8587746170569066
+epoch:94 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:95 time:280.7s
+epoch:95 train/loss:0.034952325430529854
+epoch:95 val/auc:0.8636400178012322
+epoch:95 test/auc:0.8599856815940137
+epoch:95 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:96 time:275.8s
+epoch:96 train/loss:0.0349744607133475
+epoch:96 val/auc:0.8649381787539112
+epoch:96 test/auc:0.8592768222178551
+epoch:96 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:97 time:292.8s
+epoch:97 train/loss:0.0349432236967031
+epoch:97 val/auc:0.8640314836095582
+epoch:97 test/auc:0.859160627362171
+epoch:97 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:98 time:260.7s
+epoch:98 train/loss:0.034865256638554804
+epoch:98 val/auc:0.8653107110599608
+epoch:98 test/auc:0.8582069473454559
+epoch:98 test/auc_by_eval:0.8608441271337383
+Valid ratio: 0.620400235197406
+Task evaluated: 127/128
+Valid ratio: 0.602385084374215
+Task evaluated: 127/128
+epoch:99 time:229.6s
+epoch:99 train/loss:0.03490656579447071
+epoch:99 val/auc:0.8617215251425469
+epoch:99 test/auc:0.8557543006446404
+epoch:99 test/auc_by_eval:0.8608441271337383
+FINAL	model_config:down_mlp3	metric:test_auc	dataset:pcba	split_type:scaffold	batch_size:512	dropout_rate:0.5	head_dropout_rate:0.2	encoder_lr:0.0001	head_lr:0.001	0.8608441271337383
+FINAL	model_config:down_mlp3	metric:max_valid_auc	dataset:pcba	split_type:scaffold	batch_size:512	dropout_rate:0.5	head_dropout_rate:0.2	encoder_lr:0.0001	head_lr:0.001	0.8668906984972602
+FINAL	model_config:down_mlp3	metric:max_test_auc	dataset:pcba	split_type:scaffold	batch_size:512	dropout_rate:0.5	head_dropout_rate:0.2	encoder_lr:0.0001	head_lr:0.001	0.8613663702608862
