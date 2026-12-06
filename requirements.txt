@@ -1,0 +1,47 @@
+# ==============================================================================
+# SenCos-GEM Hardware & Software Environment Specification
+# ==============================================================================
+# Hardware:
+#   GPU:    8 x NVIDIA GeForce RTX 4090 (24 GB GDDR6X each, 192 GB total VRAM)
+#   CPU:    128 vCPU (Intel Xeon Gold 6430 / AMD EPYC 9654 class)
+#   RAM:    960 GB
+#   OS:     Ubuntu 20.04 LTS (Linux x86_64)
+#
+# Runtime:
+#   Python: 3.10.19
+#   CUDA:   11.8
+#
+# Installation:
+#   conda create -n sencos-gem python=3.10.19 -y
+#   conda activate sencos-gem
+#   pip install -r requirements.txt
+# ==============================================================================
+
+--extra-index-url https://download.pytorch.org/whl/cu118
+--find-links https://data.pyg.org/whl/torch-2.4.0+cu118.html
+
+# Core Deep Learning & Graph Neural Networks (CUDA 11.8)
+torch==2.4.0
+torch_geometric==2.5.3
+torch_scatter==2.1.2+pt24cu118
+torch_sparse==0.6.18+pt24cu118
+torch_cluster==1.6.3+pt24cu118
+torch_spline_conv==1.2.2+pt24cu118
+pyg-lib==0.4.0+pt24cu118
+
+# Cheminformatics & Graph Data Utilities
+rdkit==2024.3.5
+e3fp==1.2.7
+pgl==2.2.6
+paddlepaddle-gpu==2.6.2
+networkx==3.4.2
+
+# Scientific Computing & Data Processing
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.3.2
+scikit-learn==1.0.2
+tqdm==4.67.1
+six==1.17.0
+PyYAML==6.0.3
+psutil==7.2.1
